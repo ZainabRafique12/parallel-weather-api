@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="cityInput" placeholder="Search city..." />
+                <button id="searchBtn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <button id="locationBtn" class="location-btn" title="Use my location">
+                <i class="fas fa-location-crosshairs"></i>
+            </button>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMsg" class="error-msg" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>City not found. Please try again.</span>
+        </div>
+
+        <!-- Weather Card -->
+        <div class="weather-card">
+            <!-- Current Weather -->
+            <div class="current-weather">
+                <div class="location-info">
+                    <h1 id="cityName">Loading...</h1>
+                    <p id="dateTime">Fetching data...</p>
+                </div>
+
+                <div class="temp-display">
+                    <div class="temp-main">
+                        <span id="temperature">--</span>
+                        <span class="degree">°C</span>
+                    </div>
+                    <div class="weather-icon-main">
+                        <img id="weatherIcon" src="" alt="weather icon">
+                    </div>
+                </div>
+
+                <div class="weather-description">
+                    <p id="weatherDesc">--</p>
+                    <p id="feelsLike">Feels like --°</p>
+                </div>
+            </div>
+
+            <!-- Air Quality Index -->
+            <div class="aqi-section" id="aqiSection" style="display: none;">
+                <div class="aqi-header">
+                    <i class="fas fa-wind"></i>
+                    <span>Air Quality Index</span>
+                </div>
+                <div class="aqi-content">
+                    <div class="aqi-value" id="aqiValue">--</div>
+                    <div class="aqi-label" id="aqiLabel">Loading...</div>
+                </div>
+            </div>
+
+            <!-- Weather Details Grid -->
+            <div class="details-grid">
+                <div class="detail-item">
+                    <i class="fas fa-droplet"></i>
+                    <div class="detail-content">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="humidity">--%</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-wind"></i>
+                    <div class="detail-content">
+                        <span class="detail-label">Wind Speed</span>
+                        <span class="detail-value" id="windSpeed">-- km/h</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-eye"></i>
+                    <div class="detail-content">
+                        <span class="detail-label">Visibility</span>
+                        <span class="detail-value" id="visibility">-- km</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-gauge-high"></i>
+                    <div class="detail-content">
+                        <span class="detail-label">Pressure</span>
+                        <span class="detail-value" id="pressure">-- mb</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Day Forecast -->
+            <div class="forecast-section">
+                <h3>3-Day Forecast</h3>
+                <div class="forecast-container" id="forecastContainer">
+                    <!-- Forecast cards will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
